@@ -29,7 +29,15 @@
 
   function openWindow() {
     load();
-    if (win) { win.style.display = 'flex'; bringFront(); render(); return; }
+    if (win) { win.style.display = 'flex';
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0'; bringFront(); render(); return; }
     win = el('div', 'win-window rbx-win');
     win.innerHTML =
       '<div class="win-titlebar" id="rbxTitle">' +
@@ -38,7 +46,15 @@
       '</div>' +
       '<div class="win-body" id="rbxBody"></div>';
     document.getElementById('desktop').appendChild(win);
-    $('#rbxClose', win).onclick = function () { win.style.display = 'none'; stopPlayers(); };
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0';
+    $('#rbxClose', win).onclick = function () { win.style.display = 'none'; if (global.WinDesk && global.WinDesk.exitApp) global.WinDesk.exitApp(); stopPlayers(); };
     makeDrag(win, $('#rbxTitle', win));
     bringFront();
     view = 'home';
@@ -127,7 +143,7 @@
         card.type = 'button';
         var status = m.published
           ? ('عدد اللاعبين: <b>' + (m.players || 0) + '</b>')
-          : '<span class="rbx-building">جارِ الأنشاء</span>';
+          : '<span class="rbx-building">جارِ الأنشاء · ' + Math.floor(m.devProgress || 0) + '%</span>';
         card.innerHTML = '<div class="rbx-map-name">' + esc(m.name) + '</div><div class="rbx-map-sub">' + status + '</div>' +
           '<div class="rbx-map-bar"><i style="width:' + Math.min(100, m.devProgress || 0) + '%"></i></div>';
         card.onclick = function () {
@@ -632,8 +648,29 @@
     done.type = 'button'; done.textContent = 'الانتهاء';
     done.onclick = function () {
       if ((map.devProgress || 0) < 50) { alert('تحتاج 50% تطوير على الأقل'); return; }
+      // نشر مؤكد + مزامنة في المصفوفة
       map.published = true;
-      map.players = map.basePlayers || 10;
+      map.players = Math.max(map.players || 0, map.basePlayers || 12);
+      map.peak = Math.max(map.peak || 0, map.players);
+      map.visits = map.visits || map.players;
+      map.profit = map.profit || 0;
+      map.history = map.history || [map.players];
+      map.publishedAt = Date.now();
+      for (var i = 0; i < maps.length; i++) {
+        if (maps[i].id === map.id) {
+          maps[i].published = true;
+          maps[i].players = map.players;
+          maps[i].peak = map.peak;
+          maps[i].visits = map.visits;
+          maps[i].profit = map.profit;
+          maps[i].history = map.history;
+          maps[i].iconStyle = map.iconStyle;
+          maps[i].adSpend = map.adSpend || 0;
+          maps[i].devProgress = map.devProgress;
+          activeMap = maps[i];
+          break;
+        }
+      }
       save();
       view = 'home';
       render();

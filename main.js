@@ -57,6 +57,14 @@
   startBackgroundSystems();
 
   window.WinDesk = {
+    enterApp: function () {
+      document.body.classList.add('app-open');
+    },
+    exitApp: function () {
+      document.body.classList.remove('app-open');
+      // أخفِ أي نوافذ ظاهرة؟ لا — كل تطبيق يغلق نفسه
+    },
+
     getBalance: function () { return balance; },
     setBalance: function (v) {
       balance = Math.max(0, Number(v) || 0);

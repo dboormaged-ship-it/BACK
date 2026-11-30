@@ -38,7 +38,15 @@
 
   function open() {
     load();
-    if (win) { win.style.display = 'flex'; bring(); render(); return; }
+    if (win) { win.style.display = 'flex';
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0'; bring(); render(); return; }
     win = el('div', 'win-window cf-win');
     win.innerHTML =
       '<div class="win-titlebar" id="cfTitle">' +
@@ -47,7 +55,15 @@
       '</div>' +
       '<div class="win-body" id="cfBody"></div>';
     document.getElementById('desktop').appendChild(win);
-    $('cfClose').onclick = function () { win.style.display = 'none'; };
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0';
+    $('cfClose').onclick = function () { win.style.display = 'none'; if (global.WinDesk && global.WinDesk.exitApp) global.WinDesk.exitApp(); };
     drag(win, $('cfTitle'));
     bring();
     view = 'home';

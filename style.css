@@ -93,15 +93,19 @@ html,body{
 
 /* نوافذ التطبيقات */
 .win-window{
-  position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);
-  width:min(420px,96vw);height:min(520px,78vh);
-  background:#1e1e1e;border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.45);
-  display:flex;flex-direction:column;z-index:60;overflow:hidden;
+  position:fixed;left:0;top:0;right:0;bottom:0;
+  width:100%;height:100%;
+  transform:none;
+  background:#1e1e1e;border:none;
+  border-radius:0;box-shadow:none;
+  display:flex;flex-direction:column;z-index:200;overflow:hidden;
   color:#eee;font-family:"Segoe UI",system-ui,sans-serif;
 }
+body.app-open #icons,
+body.app-open #taskbar{display:none !important}
+body.app-open .wallpaper{filter:brightness(.35)}
 .win-titlebar{
-  height:36px;background:#2d2d2d;display:flex;align-items:center;
+  height:44px;background:#2d2d2d;display:flex;align-items:center;
   justify-content:space-between;padding:0 8px 0 12px;cursor:grab;
   flex-shrink:0;
 }

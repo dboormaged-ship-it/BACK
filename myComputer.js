@@ -16,11 +16,27 @@
     handle.addEventListener('pointerup',function(){dragging=false;});
   }
   function open(){
-    if(win){win.style.display='flex';bringFront();view='root';render();return;}
+    if(win){win.style.display='flex';
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0';bringFront();view='root';render();return;}
     win=el('div','win-window');
     win.innerHTML='<div class="win-titlebar" id="pcTitle"><span class="win-title">حاسوبي</span><button type="button" class="win-close" id="pcClose">✕</button></div><div class="win-body" id="pcBody"></div>';
     document.getElementById('desktop').appendChild(win);
-    $('#pcClose',win).onclick=function(){win.style.display='none';};
+    if (global.WinDesk && global.WinDesk.enterApp) global.WinDesk.enterApp();
+    win.style.left = '0';
+    win.style.top = '0';
+    win.style.width = '100%';
+    win.style.height = '100%';
+    win.style.transform = 'none';
+    win.style.right = '0';
+    win.style.bottom = '0';
+    $('#pcClose',win).onclick=function(){win.style.display='none'; if (global.WinDesk && global.WinDesk.exitApp) global.WinDesk.exitApp();};
     makeDrag(win,$('#pcTitle',win));
     bringFront();render();
   }
